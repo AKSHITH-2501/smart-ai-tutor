@@ -1,8 +1,18 @@
 {
-  "name": "client",
+  "name": "smart-tutor-ai-client",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "AI-Powered Smart Tutor Frontend - Personalized Learning Platform",
   "type": "module",
+  "keywords": [
+    "react",
+    "ai-education",
+    "learning-platform",
+    "vite",
+    "tailwindcss"
+  ],
+  "author": "Smart Tutor Team",
+  "license": "MIT",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
