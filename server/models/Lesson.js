@@ -119,7 +119,7 @@ const lessonSchema = new mongoose.Schema({
       default: 50
     },
     badges: [String], // Badge IDs that can be earned
-    unlocks: [String] // What this lesson unlocks (characters, features, etc.)
+    unlocks: [String] // What this lesson unlocks (features, achievements, etc.)
   },
   
   // AI & Personalization
@@ -129,22 +129,6 @@ const lessonSchema = new mongoose.Schema({
     adaptedContent: String,
     adaptedExplanation: String,
     adaptedExamples: [String]
-  }],
-  
-  // Character Integration
-  recommendedCharacters: [{
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Character'
-  }],
-  characterDialogue: [{
-    characterId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Character'
-    },
-    dialogues: [{
-      trigger: String, // 'start', 'correct', 'incorrect', 'hint', 'complete'
-      message: String
-    }]
   }],
   
   // Metadata
@@ -225,18 +209,6 @@ lessonSchema.methods.getPersonalizedContent = function(user) {
     adaptedExplanation: this.description,
     adaptedExamples: []
   };
-};
-
-// Method to get character dialogue
-lessonSchema.methods.getCharacterDialogue = function(characterId, trigger) {
-  const charDialogue = this.characterDialogue.find(cd => 
-    cd.characterId.toString() === characterId.toString()
-  );
-  
-  if (!charDialogue) return null;
-  
-  const dialogue = charDialogue.dialogues.find(d => d.trigger === trigger);
-  return dialogue?.message || null;
 };
 
 module.exports = mongoose.model('Lesson', lessonSchema);

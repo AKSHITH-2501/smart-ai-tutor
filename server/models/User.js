@@ -107,30 +107,17 @@ const userSchema = new mongoose.Schema({
     default: Date.now
   },
   
-  // Anime Character Preferences
-  selectedCharacter: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Character',
-    default: null
-  },
-  unlockedCharacters: [{
-    character: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Character'
-    },
-    unlockedAt: {
-      type: Date,
-      default: Date.now
-    }
-  }],
-  characterCustomizations: {
-    outfit: {
+  // Learning Preferences
+  learningPreferences: {
+    difficulty: {
       type: String,
-      default: 'default'
+      enum: ['beginner', 'intermediate', 'advanced'],
+      default: 'beginner'
     },
-    accessory: {
+    pace: {
       type: String,
-      default: 'none'
+      enum: ['slow', 'medium', 'fast'],
+      default: 'medium'
     }
   },
   

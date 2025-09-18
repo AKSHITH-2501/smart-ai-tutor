@@ -100,24 +100,6 @@ const userProgressSchema = new mongoose.Schema({
   badgesEarned: [String],
   achievementsUnlocked: [String],
   
-  // Character Interaction
-  characterUsed: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: 'Character'
-  },
-  characterInteractions: [{
-    message: String,
-    response: String,
-    timestamp: Date,
-    mood: String // character's mood during interaction
-  }],
-  characterBond: {
-    type: Number,
-    min: 0,
-    max: 100,
-    default: 0
-  },
-  
   // Adaptive Learning Data
   difficultyAdjustments: [{
     originalDifficulty: String,
@@ -189,21 +171,6 @@ userProgressSchema.methods.updateProgress = function(newProgress, score) {
   } else if (this.progress > 0) {
     this.status = 'in-progress';
   }
-  
-  return this;
-};
-
-// Method to add character interaction
-userProgressSchema.methods.addCharacterInteraction = function(message, response, characterMood = 'neutral') {
-  this.characterInteractions.push({
-    message,
-    response,
-    timestamp: new Date(),
-    mood: characterMood
-  });
-  
-  // Increase character bond
-  this.characterBond = Math.min(this.characterBond + 1, 100);
   
   return this;
 };

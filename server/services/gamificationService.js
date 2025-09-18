@@ -12,8 +12,7 @@ class GamificationService {
       dailyLogin: 25,
       streakBonus: 50,
       firstTimeBonus: 200,
-      helpingOther: 75,
-      characterInteraction: 10
+      helpingOther: 75
     };
 
     // Badge definitions
@@ -40,15 +39,9 @@ class GamificationService {
       friend_maker: { name: "Friend Maker", icon: "👫", description: "Add 5 friends", rarity: "common" },
       mentor: { name: "Mentor", icon: "🎓", description: "Help 10 other students", rarity: "epic" },
       
-      // Character Bonds
-      character_bond_1: { name: "New Friend", icon: "💝", description: "Reach bond level 25 with any character", rarity: "common" },
-      character_bond_2: { name: "Best Friends", icon: "💖", description: "Reach bond level 50 with any character", rarity: "rare" },
-      character_bond_3: { name: "Soulmates", icon: "💕", description: "Reach bond level 100 with any character", rarity: "legendary" },
-      
       // Special Achievements
       comeback_kid: { name: "Comeback Kid", icon: "🔄", description: "Continue streak after breaking it", rarity: "rare" },
-      explorer: { name: "Explorer", icon: "🗺️", description: "Try all subjects", rarity: "epic" },
-      collector: { name: "Collector", icon: "🎭", description: "Unlock 5 different characters", rarity: "epic" }
+      explorer: { name: "Explorer", icon: "🗺️", description: "Try all subjects", rarity: "epic" }
     };
 
     // Daily challenges pool
@@ -356,34 +349,6 @@ class GamificationService {
     return newBadges;
   }
 
-  checkBondBadges(bondLevel) {
-    const badges = [];
-    
-    if (bondLevel >= 25) {
-      badges.push({ id: 'character_bond_1', ...this.badges.character_bond_1 });
-    }
-    if (bondLevel >= 50) {
-      badges.push({ id: 'character_bond_2', ...this.badges.character_bond_2 });
-    }
-    if (bondLevel >= 100) {
-      badges.push({ id: 'character_bond_3', ...this.badges.character_bond_3 });
-    }
-    
-    return badges;
-  }
-
-  calculateBondIncrease(interactionType) {
-    const bondValues = {
-      message: 2,
-      correct_answer: 5,
-      help_request: 3,
-      lesson_complete: 10,
-      daily_chat: 1
-    };
-    
-    return bondValues[interactionType] || 1;
-  }
-
   async calculateWeeklyRank(userId) {
     // Get users' points earned this week
     const weekStart = new Date();
@@ -410,7 +375,7 @@ class GamificationService {
   async getUserGameStatus(userId) {
     try {
       const user = await User.findById(userId);
-      const gameData = await GameData.findOne({ user: userId }).populate('characterCollection.character');
+      const gameData = await GameData.findOne({ user: userId });
       
       if (!gameData) {
         // Create initial game data for new user
@@ -449,7 +414,6 @@ class GamificationService {
         monthly: gameData.monthlyStreak
       },
       badges: user.badges.length,
-      characters: gameData.characterCollection.length,
       leaderboard: gameData.leaderboardStats,
       dailyChallenges: gameData.dailyChallenges.filter(c => 
         new Date(c.assignedAt).toDateString() === new Date().toDateString()

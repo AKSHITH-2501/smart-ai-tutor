@@ -112,31 +112,6 @@ const gameDataSchema = new mongoose.Schema({
     monthlyRank: Number
   },
   
-  // Character Collection
-  characterCollection: [{
-    character: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Character'
-    },
-    unlockedAt: Date,
-    bondLevel: {
-      type: Number,
-      min: 0,
-      max: 100,
-      default: 0
-    },
-    conversationCount: {
-      type: Number,
-      default: 0
-    },
-    favoriteDialogue: String,
-    customizations: {
-      outfit: String,
-      accessories: [String],
-      background: String
-    }
-  }],
-  
   // Power-ups & Boosts
   powerUps: [{
     type: {
@@ -158,7 +133,6 @@ const gameDataSchema = new mongoose.Schema({
     pointsEarned: Number,
     experienceGained: Number,
     subjectsStudied: [String],
-    charactersInteracted: [String],
     mood: {
       start: String,
       end: String
@@ -229,8 +203,7 @@ gameDataSchema.virtual('totalRewards').get(function() {
   return {
     coins: this.coins,
     gems: this.gems,
-    badges: this.badges.length,
-    characters: this.characterCollection.length
+    badges: this.badges.length
   };
 });
 

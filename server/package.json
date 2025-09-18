@@ -1,7 +1,7 @@
 {
   "name": "smart-tutor-ai-server",
   "version": "1.0.0",
-  "description": "AI-Powered Smart Tutor Backend with Gamification and Anime Characters",
+  "description": "AI-Powered Smart Tutor Backend with Personalized Learning and Gamification",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -13,8 +13,9 @@
     "education",
     "tutoring",
     "gamification",
-    "anime",
-    "learning"
+    "learning",
+    "gemini-ai",
+    "personalized-learning"
   ],
   "author": "Smart Tutor Team",
   "license": "MIT",
