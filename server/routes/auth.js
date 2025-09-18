@@ -11,6 +11,14 @@ router.post('/register', async (req, res) => {
   try {
     const { name, email, password, preferences = {} } = req.body;
 
+    // Validate required fields
+    if (!name || !email || !password) {
+      return res.status(400).json({
+        success: false,
+        message: 'Name, email, and password are required'
+      });
+    }
+
     // Check if user already exists
     const existingUser = await User.findOne({ email: email.toLowerCase() });
     if (existingUser) {
@@ -30,23 +38,12 @@ router.post('/register', async (req, res) => {
 
     await user.save();
 
-    // Get Sakura character to set as default
-    const Character = require('../models/Character');
-    const sakuraCharacter = await Character.findOne({ name: 'Sakura' });
-
-    // Create initial game data with Sakura as default character
+    // Create initial game data
     const gameData = new GameData({
       user: user._id,
       currentLevel: 1,
       coins: 100,
-      gems: 5,
-      selectedCharacter: sakuraCharacter ? sakuraCharacter._id : null,
-      characterCollection: sakuraCharacter ? [{
-        character: sakuraCharacter._id,
-        isUnlocked: true,
-        bondLevel: 0,
-        unlockedAt: new Date()
-      }] : []
+      gems: 5
     });
     await gameData.save();
 
@@ -148,9 +145,8 @@ router.get('/me', async (req, res) => {
   try {
     const userId = req.user._id;
     
-    // Get user with populated data
+    // Get user profile
     const user = await User.findById(userId)
-      .populate('selectedCharacter')
       .select('-password');
     
     const gameStatus = await gamificationService.getUserGameStatus(userId);

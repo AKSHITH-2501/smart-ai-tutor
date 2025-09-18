@@ -18,6 +18,16 @@ const gamificationRoutes = require('./routes/gamification');
 const questionRoutes = require('./routes/questions');
 const personalDataRoutes = require('./routes/personalData');
 
+// Academic Success Coaching Agent routes
+const subjectRoutes = require('./routes/subjects');
+const assignmentRoutes = require('./routes/assignments');
+const studySessionRoutes = require('./routes/studySessions');
+const studySessionAPIRoutes = require('./routes/studySessionsAPI');
+const performanceRoutes = require('./routes/performance');
+const scheduleRoutes = require('./routes/schedules');
+const interventionRoutes = require('./routes/interventions');
+const notificationRoutes = require('./routes/notifications');
+
 // Import middleware
 const authMiddleware = require('./middleware/auth');
 const errorHandler = require('./middleware/errorHandler');
@@ -70,8 +80,77 @@ mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/smart-tut
 .catch(err => console.error('❌ MongoDB connection error:', err));
 
 // Socket.IO for real-time features
+const monitoringService = require('./services/realtimeMonitoringService');
+
 io.on('connection', (socket) => {
   console.log('👤 User connected:', socket.id);
+  
+  // Handle user authentication for monitoring
+  socket.on('authenticate', (data) => {
+    try {
+      const { userId, token } = data;
+      // In a real app, you'd verify the token here
+      if (userId) {
+        console.log(`🔐 User authenticated for monitoring: ${userId}`);
+        socket.userId = userId;
+        socket.emit('authentication-success', { userId, socketId: socket.id });
+      }
+    } catch (error) {
+      socket.emit('authentication-error', { message: 'Authentication failed' });
+    }
+  });
+
+  // Handle real-time monitoring start
+  socket.on('start-monitoring', async (data) => {
+    try {
+      const userId = socket.userId || data.userId;
+      if (!userId) {
+        socket.emit('monitoring-error', { message: 'User not authenticated' });
+        return;
+      }
+      
+      console.log(`🔄 Starting monitoring for user: ${userId}`);
+      const result = await monitoringService.startMonitoring(userId, data.options);
+      socket.emit('monitoring-started', result);
+    } catch (error) {
+      socket.emit('monitoring-error', { message: 'Failed to start monitoring' });
+    }
+  });
+
+  // Handle monitoring stop
+  socket.on('stop-monitoring', () => {
+    try {
+      const userId = socket.userId;
+      if (userId) {
+        const result = monitoringService.stopMonitoring(userId);
+        socket.emit('monitoring-stopped', result);
+      }
+    } catch (error) {
+      socket.emit('monitoring-error', { message: 'Failed to stop monitoring' });
+    }
+  });
+
+  // Handle manual intervention requests
+  socket.on('request-intervention', async (data) => {
+    try {
+      const userId = socket.userId;
+      if (!userId) {
+        socket.emit('intervention-error', { message: 'User not authenticated' });
+        return;
+      }
+
+      const { interventionType, context } = data;
+      console.log(`🎯 Manual intervention requested by user ${userId}: ${interventionType}`);
+      
+      socket.emit('intervention-requested', { 
+        interventionType, 
+        message: 'Intervention request received',
+        timestamp: new Date()
+      });
+    } catch (error) {
+      socket.emit('intervention-error', { message: 'Failed to process intervention request' });
+    }
+  });
   
   // Handle AI tutor chat
   socket.on('ai-chat', async (data) => {
@@ -91,6 +170,11 @@ io.on('connection', (socket) => {
   
   socket.on('disconnect', () => {
     console.log('👋 User disconnected:', socket.id);
+    // Clean up monitoring when user disconnects
+    const userId = socket.userId;
+    if (userId) {
+      monitoringService.stopMonitoring(userId);
+    }
   });
 });
 
@@ -112,6 +196,16 @@ app.use('/api/ai', authMiddleware, aiRoutes);
 app.use('/api/gamification', authMiddleware, gamificationRoutes);
 app.use('/api/questions', questionRoutes);
 app.use('/api/personal-data', authMiddleware, personalDataRoutes);
+
+// Academic Success Coaching Agent routes
+app.use('/api/subjects', subjectRoutes);
+app.use('/api/assignments', assignmentRoutes);
+app.use('/api/study-sessions', studySessionRoutes);
+app.use('/api/study-sessions-api', authMiddleware, studySessionAPIRoutes);
+app.use('/api/performance', performanceRoutes);
+app.use('/api/schedules', scheduleRoutes);
+app.use('/api/interventions', interventionRoutes);
+app.use('/api/notifications', authMiddleware, notificationRoutes);
 
 // Static files (for uploaded content)
 app.use('/uploads', express.static('uploads'));
