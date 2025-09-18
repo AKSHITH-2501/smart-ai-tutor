@@ -585,4 +585,189 @@ export const geminiAPI = {
   }
 };
 
+// Notification API endpoints
+export const notificationAPI = {
+  // Get active notifications
+  getActiveNotifications: async () => {
+    try {
+      const response = await apiClient.get('/notifications');
+      return response.data;
+    } catch (error) {
+      console.error('Failed to fetch notifications:', error);
+      throw error;
+    }
+  },
+
+  // Mark notification as read
+  markAsRead: async (notificationId) => {
+    try {
+      const response = await apiClient.put(`/notifications/${notificationId}/read`);
+      return response.data;
+    } catch (error) {
+      console.error('Failed to mark notification as read:', error);
+      throw error;
+    }
+  },
+
+  // Dismiss notification
+  dismiss: async (notificationId) => {
+    try {
+      const response = await apiClient.delete(`/notifications/${notificationId}`);
+      return response.data;
+    } catch (error) {
+      console.error('Failed to dismiss notification:', error);
+      throw error;
+    }
+  },
+
+  // Get notification preferences
+  getPreferences: async () => {
+    try {
+      const response = await apiClient.get('/notifications/preferences');
+      return response.data;
+    } catch (error) {
+      console.error('Failed to fetch notification preferences:', error);
+      throw error;
+    }
+  },
+
+  // Update notification preferences
+  updatePreferences: async (preferences) => {
+    try {
+      const response = await apiClient.put('/notifications/preferences', { preferences });
+      return response.data;
+    } catch (error) {
+      console.error('Failed to update notification preferences:', error);
+      throw error;
+    }
+  },
+
+  // Trigger performance check
+  checkPerformance: async () => {
+    try {
+      const response = await apiClient.post('/notifications/check-performance');
+      return response.data;
+    } catch (error) {
+      console.error('Failed to trigger performance check:', error);
+      throw error;
+    }
+  },
+
+  // Get notification history
+  getHistory: async (options = {}) => {
+    try {
+      const params = new URLSearchParams();
+      if (options.page) params.append('page', options.page);
+      if (options.limit) params.append('limit', options.limit);
+      if (options.startDate) params.append('startDate', options.startDate);
+      if (options.endDate) params.append('endDate', options.endDate);
+      
+      const response = await apiClient.get(`/notifications/history?${params.toString()}`);
+      return response.data;
+    } catch (error) {
+      console.error('Failed to fetch notification history:', error);
+      throw error;
+    }
+  }
+};
+
+// Study Session API endpoints
+export const studySessionAPI = {
+  // Start a new study session
+  start: async (sessionData) => {
+    try {
+      const response = await apiClient.post('/study-sessions-api/start', sessionData);
+      return response.data;
+    } catch (error) {
+      console.error('Failed to start study session:', error);
+      throw error;
+    }
+  },
+
+  // End active study session
+  end: async (sessionData) => {
+    try {
+      const response = await apiClient.post('/study-sessions-api/end', sessionData);
+      return response.data;
+    } catch (error) {
+      console.error('Failed to end study session:', error);
+      throw error;
+    }
+  },
+
+  // Update active session
+  update: async (updates) => {
+    try {
+      const response = await apiClient.put('/study-sessions-api/update', updates);
+      return response.data;
+    } catch (error) {
+      console.error('Failed to update study session:', error);
+      throw error;
+    }
+  },
+
+  // Get active study session
+  getActive: async () => {
+    try {
+      const response = await apiClient.get('/study-sessions-api/active');
+      return response.data;
+    } catch (error) {
+      console.error('Failed to get active study session:', error);
+      throw error;
+    }
+  },
+
+  // Get study session history
+  getHistory: async (options = {}) => {
+    try {
+      const params = new URLSearchParams();
+      if (options.page) params.append('page', options.page);
+      if (options.limit) params.append('limit', options.limit);
+      if (options.subject) params.append('subject', options.subject);
+      if (options.startDate) params.append('startDate', options.startDate);
+      if (options.endDate) params.append('endDate', options.endDate);
+      if (options.type) params.append('type', options.type);
+      
+      const response = await apiClient.get(`/study-sessions-api/history?${params.toString()}`);
+      return response.data;
+    } catch (error) {
+      console.error('Failed to fetch study session history:', error);
+      throw error;
+    }
+  },
+
+  // Record a break
+  addBreak: async (breakData) => {
+    try {
+      const response = await apiClient.post('/study-sessions-api/break', breakData);
+      return response.data;
+    } catch (error) {
+      console.error('Failed to record break:', error);
+      throw error;
+    }
+  },
+
+  // Record an interruption
+  addInterruption: async (interruptionData) => {
+    try {
+      const response = await apiClient.post('/study-sessions-api/interruption', interruptionData);
+      return response.data;
+    } catch (error) {
+      console.error('Failed to record interruption:', error);
+      throw error;
+    }
+  },
+
+  // Get study session analytics
+  getAnalytics: async (period = '7d') => {
+    try {
+      const response = await apiClient.get(`/study-sessions-api/analytics?period=${period}`);
+      return response.data;
+    } catch (error) {
+      console.error('Failed to fetch study session analytics:', error);
+      throw error;
+    }
+  }
+};
+
 export default apiClient;

@@ -15,12 +15,15 @@ import {
 } from '@heroicons/react/24/outline';
 import { useAuth } from '../../contexts/AuthContext';
 import { useGame } from '../../contexts/GameContext';
+import { useTheme } from '../../contexts/ThemeContext_new';
 import personalDataService from '../../services/personalDataService';
 import { gameAPI } from '../../services/api';
+import DashboardNavigationCard from './DashboardNavigationCard';
 
 const Dashboard = () => {
   const { user } = useAuth();
   const { gameData, dailyChallenges, awardExperience } = useGame();
+  const { isDark } = useTheme();
   
   // Personal Data State
   const [personalData, setPersonalData] = useState(null);
@@ -149,7 +152,7 @@ const Dashboard = () => {
         <div className="flex items-center justify-center min-h-screen">
           <div className="text-center">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-anime-purple mx-auto mb-4"></div>
-            <p className="text-white/60">Loading your learning dashboard...</p>
+            <p className="text-dark-secondary">Loading your learning dashboard...</p>
           </div>
         </div>
       </div>
@@ -173,7 +176,7 @@ const Dashboard = () => {
   }
 
   return (
-    <div className="min-h-screen px-4 pt-20 pb-12">
+    <div className="min-h-screen bg-dark-primary px-4 pt-20 pb-12">
       <div className="max-w-7xl mx-auto">
         {/* Welcome Header */}
         <motion.div
@@ -182,19 +185,19 @@ const Dashboard = () => {
           transition={{ duration: 0.6 }}
           className="mb-8"
         >
-          <div className="bg-glass-white backdrop-blur-lg rounded-3xl p-8 border border-white/20 shadow-glass">
+          <div className="glass-dark-strong rounded-3xl p-8 border border-dark shadow-glass">
             <div className="flex flex-col lg:flex-row items-center justify-between">
               <div className="flex items-center space-x-6 mb-6 lg:mb-0">
                 {/* User Avatar */}
-                <div className="w-20 h-20 bg-gradient-to-r from-anime-purple to-anime-pink rounded-2xl flex items-center justify-center text-4xl shadow-anime overflow-hidden">
+                <div className="w-20 h-20 bg-gradient-to-r from-neon-purple to-neon-pink rounded-2xl flex items-center justify-center text-4xl neon-glow-purple overflow-hidden">
                   <UserIcon className="w-10 h-10 text-white" />
                 </div>
 
                 <div>
-                  <h1 className="text-3xl font-anime font-bold text-white mb-2">
+                  <h1 className="text-3xl font-anime font-bold text-dark-primary text-glow-cyan mb-2">
                     Welcome back, {user?.name || user?.username || 'Student'}! 👋
                   </h1>
-                  <p className="text-white/80">
+                  <p className="text-dark-secondary">
                     Ready to learn something new today?
                   </p>
                 </div>
@@ -203,8 +206,8 @@ const Dashboard = () => {
               {/* Level & Streak */}
               <div className="flex items-center space-x-6">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-white">Level {gameProgress?.level || gameData?.level || 1}</div>
-                  <div className="text-white/60 text-sm">Experience</div>
+                  <div className="text-2xl font-bold text-dark-primary text-glow">Level {gameProgress?.level || gameData?.level || 1}</div>
+                  <div className="text-dark-secondary text-sm">Experience</div>
                   <div className="w-24 bg-white/20 rounded-full h-2 mt-2">
                     <motion.div
                       initial={{ width: 0 }}
@@ -220,7 +223,7 @@ const Dashboard = () => {
                     <FireIcon className="w-6 h-6 mr-1" />
                     <span className="text-2xl font-bold">{gameProgress?.currentStreak || gameData?.streakDays || 0}</span>
                   </div>
-                  <div className="text-white/60 text-sm">Day Streak</div>
+                  <div className="text-dark-secondary text-sm">Day Streak</div>
                 </div>
               </div>
             </div>
@@ -241,24 +244,27 @@ const Dashboard = () => {
                 <motion.div
                   whileHover={{ 
                     scale: 1.05, 
-                    boxShadow: '0 20px 40px rgba(0,0,0,0.1)' 
+                    boxShadow: '0 20px 40px rgba(0,255,255,0.1)' 
                   }}
                   whileTap={{ scale: 0.95 }}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.1 * index }}
-                  className="bg-glass-white backdrop-blur-lg rounded-2xl p-6 border border-white/20 shadow-glass cursor-pointer group"
+                  className="glass-dark-strong backdrop-blur-lg rounded-2xl p-6 border border-dark shadow-glass cursor-pointer group neon-glow-subtle"
                 >
                   <div className={`w-12 h-12 bg-gradient-to-r ${action.color} rounded-xl flex items-center justify-center mb-4 group-hover:shadow-neon-purple transition-all duration-300`}>
                     <Icon className="w-6 h-6 text-white" />
                   </div>
-                  <h3 className="text-lg font-semibold text-white mb-2">{action.title}</h3>
-                  <p className="text-white/60 text-sm">{action.description}</p>
+                  <h3 className="text-lg font-semibold text-dark-primary mb-2 text-glow">{action.title}</h3>
+                  <p className="text-dark-secondary text-sm">{action.description}</p>
                 </motion.div>
               </Link>
             );
           })}
         </motion.div>
+
+        {/* Enhanced Features Navigation */}
+        <DashboardNavigationCard />
 
         {/* Main Content Grid */}
         <div className="grid lg:grid-cols-3 gap-8">
@@ -267,15 +273,15 @@ const Dashboard = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="lg:col-span-2 bg-glass-white backdrop-blur-lg rounded-3xl p-6 border border-white/20 shadow-glass"
+            className="lg:col-span-2 glass-dark-strong backdrop-blur-lg rounded-3xl p-6 border border-dark shadow-glass neon-glow-purple"
           >
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-anime font-bold text-white flex items-center">
-                <SparklesIcon className="w-8 h-8 mr-3 text-anime-cyan" />
+              <h2 className="text-2xl font-anime font-bold text-dark-primary flex items-center text-glow-cyan">
+                <SparklesIcon className="w-8 h-8 mr-3 text-neon-cyan" />
                 AI Learning Insights
               </h2>
-              <div className="flex items-center space-x-2 text-xs text-white/60">
-                <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+              <div className="flex items-center space-x-2 text-xs text-dark-secondary">
+                <div className="w-2 h-2 bg-neon-green rounded-full animate-pulse"></div>
                 <span>Live Analytics</span>
               </div>
             </div>
@@ -284,7 +290,7 @@ const Dashboard = () => {
               {/* Learning Pattern Analysis */}
               <motion.div
                 whileHover={{ scale: 1.02, y: -5 }}
-                className="bg-gradient-to-br from-purple-500/10 to-pink-500/10 rounded-2xl p-5 border border-purple-300/20"
+                className="glass-dark rounded-2xl p-5 border border-dark-secondary bg-gradient-to-br from-purple-500/20 to-pink-500/20 neon-glow-subtle"
               >
                 <div className="flex items-center space-x-3 mb-4">
                   <div className="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center">
@@ -293,17 +299,17 @@ const Dashboard = () => {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="text-white font-semibold">Learning Patterns</h3>
-                    <p className="text-white/60 text-sm">Peak performance: 2-4 PM</p>
+                    <h3 className="text-dark-primary font-semibold text-glow">Learning Patterns</h3>
+                    <p className="text-dark-secondary text-sm">Peak performance: 2-4 PM</p>
                   </div>
                 </div>
                 <div className="space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="text-white/80 text-sm">Retention Rate</span>
-                    <span className="text-green-400 font-semibold">87%</span>
+                    <span className="text-dark-secondary text-sm">Retention Rate</span>
+                    <span className="text-neon-green font-semibold">87%</span>
                   </div>
-                  <div className="w-full bg-white/10 rounded-full h-2">
-                    <div className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full" style={{ width: '87%' }}></div>
+                  <div className="w-full bg-dark-surface rounded-full h-2">
+                    <div className="bg-gradient-to-r from-purple-500 to-pink-500 h-2 rounded-full neon-glow-purple" style={{ width: '87%' }}></div>
                   </div>
                 </div>
               </motion.div>
@@ -311,7 +317,7 @@ const Dashboard = () => {
               {/* Knowledge Gap Detection */}
               <motion.div
                 whileHover={{ scale: 1.02, y: -5 }}
-                className="bg-gradient-to-br from-cyan-500/10 to-blue-500/10 rounded-2xl p-5 border border-cyan-300/20"
+                className="glass-dark rounded-2xl p-5 border border-dark-secondary bg-gradient-to-br from-cyan-500/20 to-blue-500/20 neon-glow-subtle"
               >
                 <div className="flex items-center space-x-3 mb-4">
                   <div className="w-10 h-10 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-lg flex items-center justify-center">
@@ -320,18 +326,18 @@ const Dashboard = () => {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="text-white font-semibold">Knowledge Gaps</h3>
-                    <p className="text-white/60 text-sm">AI-detected areas to focus</p>
+                    <h3 className="text-dark-primary font-semibold text-glow">Knowledge Gaps</h3>
+                    <p className="text-dark-secondary text-sm">AI-detected areas to focus</p>
                   </div>
                 </div>
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-white/80 text-sm">Calculus</span>
-                    <span className="text-orange-400 text-xs px-2 py-1 bg-orange-400/20 rounded-full">Needs Review</span>
+                    <span className="text-dark-secondary text-sm">Calculus</span>
+                    <span className="text-neon-yellow text-xs px-2 py-1 bg-orange-400/20 rounded-full">Needs Review</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-white/80 text-sm">Statistics</span>
-                    <span className="text-green-400 text-xs px-2 py-1 bg-green-400/20 rounded-full">Strong</span>
+                    <span className="text-dark-secondary text-sm">Statistics</span>
+                    <span className="text-neon-green text-xs px-2 py-1 bg-green-400/20 rounded-full">Strong</span>
                   </div>
                 </div>
               </motion.div>
@@ -339,7 +345,7 @@ const Dashboard = () => {
               {/* Adaptive Learning Engine */}
               <motion.div
                 whileHover={{ scale: 1.02, y: -5 }}
-                className="bg-gradient-to-br from-green-500/10 to-emerald-500/10 rounded-2xl p-5 border border-green-300/20"
+                className="glass-dark rounded-2xl p-5 border border-dark-secondary bg-gradient-to-br from-green-500/20 to-emerald-500/20 neon-glow-subtle"
               >
                 <div className="flex items-center space-x-3 mb-4">
                   <div className="w-10 h-10 bg-gradient-to-r from-green-500 to-emerald-500 rounded-lg flex items-center justify-center">
@@ -348,16 +354,16 @@ const Dashboard = () => {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="text-white font-semibold">Adaptive Engine</h3>
-                    <p className="text-white/60 text-sm">Personalizing your journey</p>
+                    <h3 className="text-dark-primary font-semibold text-glow">Adaptive Engine</h3>
+                    <p className="text-dark-secondary text-sm">Personalizing your journey</p>
                   </div>
                 </div>
                 <div className="space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="text-white/80 text-sm">Adaptation Score</span>
-                    <span className="text-green-400 font-semibold">9.2/10</span>
+                    <span className="text-dark-secondary text-sm">Adaptation Score</span>
+                    <span className="text-neon-green font-semibold">9.2/10</span>
                   </div>
-                  <div className="text-xs text-white/60">
+                  <div className="text-xs text-dark-secondary">
                     Next lesson optimized for visual learning
                   </div>
                 </div>
@@ -366,7 +372,7 @@ const Dashboard = () => {
               {/* Predictive Analytics */}
               <motion.div
                 whileHover={{ scale: 1.02, y: -5 }}
-                className="bg-gradient-to-br from-orange-500/10 to-red-500/10 rounded-2xl p-5 border border-orange-300/20"
+                className="glass-dark rounded-2xl p-5 border border-dark-secondary bg-gradient-to-br from-orange-500/20 to-red-500/20 neon-glow-subtle"
               >
                 <div className="flex items-center space-x-3 mb-4">
                   <div className="w-10 h-10 bg-gradient-to-r from-orange-500 to-red-500 rounded-lg flex items-center justify-center">
@@ -375,16 +381,16 @@ const Dashboard = () => {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="text-white font-semibold">Success Prediction</h3>
-                    <p className="text-white/60 text-sm">AI forecast analysis</p>
+                    <h3 className="text-dark-primary font-semibold text-glow">Success Prediction</h3>
+                    <p className="text-dark-secondary text-sm">AI forecast analysis</p>
                   </div>
                 </div>
                 <div className="space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="text-white/80 text-sm">Goal Achievement</span>
-                    <span className="text-green-400 font-semibold">94%</span>
+                    <span className="text-dark-secondary text-sm">Goal Achievement</span>
+                    <span className="text-neon-green font-semibold">94%</span>
                   </div>
-                  <div className="text-xs text-white/60">
+                  <div className="text-xs text-dark-secondary">
                     Projected completion: 3 weeks ahead of schedule
                   </div>
                 </div>
@@ -424,62 +430,62 @@ const Dashboard = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
-              className="bg-glass-white backdrop-blur-lg rounded-3xl p-6 border border-white/20 shadow-glass"
+              className="glass-dark-strong backdrop-blur-lg rounded-3xl p-6 border border-dark-secondary shadow-glass neon-glow-subtle"
             >
-              <h3 className="text-xl font-anime font-bold text-white mb-4 flex items-center">
-                <ChartBarIcon className="w-6 h-6 mr-2 text-anime-cyan" />
+              <h3 className="text-xl font-anime font-bold text-dark-primary mb-4 flex items-center text-glow-cyan">
+                <ChartBarIcon className="w-6 h-6 mr-2 text-neon-cyan" />
                 Learning Stats
               </h3>
               
               <div className="space-y-4">
                 <motion.div 
-                  className="flex items-center justify-between p-3 bg-white/5 rounded-xl"
-                  whileHover={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }}
+                  className="flex items-center justify-between p-3 bg-dark-surface/50 rounded-xl border border-dark-secondary/50"
+                  whileHover={{ backgroundColor: 'rgba(139, 92, 246, 0.1)' }}
                 >
                   <div className="flex items-center space-x-3">
-                    <BookOpenIcon className="w-5 h-5 text-blue-400" />
-                    <span className="text-white/80">Lessons</span>
+                    <BookOpenIcon className="w-5 h-5 text-neon-cyan" />
+                    <span className="text-dark-secondary">Lessons</span>
                   </div>
-                  <span className="text-white font-bold">
+                  <span className="text-dark-primary font-bold">
                     {learningAnalytics?.lessonsCompleted || 0}
                   </span>
                 </motion.div>
                 
                 <motion.div 
-                  className="flex items-center justify-between p-3 bg-white/5 rounded-xl"
-                  whileHover={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }}
+                  className="flex items-center justify-between p-3 bg-dark-surface/50 rounded-xl border border-dark-secondary/50"
+                  whileHover={{ backgroundColor: 'rgba(139, 92, 246, 0.1)' }}
                 >
                   <div className="flex items-center space-x-3">
-                    <ClockIcon className="w-5 h-5 text-green-400" />
-                    <span className="text-white/80">Study Time</span>
+                    <ClockIcon className="w-5 h-5 text-neon-green" />
+                    <span className="text-dark-secondary">Study Time</span>
                   </div>
-                  <span className="text-white font-bold">
+                  <span className="text-dark-primary font-bold">
                     {personalDataService.formatStudyTime(learningAnalytics?.totalStudyTime || 0)}
                   </span>
                 </motion.div>
                 
                 <motion.div 
-                  className="flex items-center justify-between p-3 bg-white/5 rounded-xl"
-                  whileHover={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }}
+                  className="flex items-center justify-between p-3 bg-dark-surface/50 rounded-xl border border-dark-secondary/50"
+                  whileHover={{ backgroundColor: 'rgba(139, 92, 246, 0.1)' }}
                 >
                   <div className="flex items-center space-x-3">
-                    <TrophyIcon className="w-5 h-5 text-yellow-400" />
-                    <span className="text-white/80">Experience</span>
+                    <TrophyIcon className="w-5 h-5 text-neon-yellow" />
+                    <span className="text-dark-secondary">Experience</span>
                   </div>
-                  <span className="text-white font-bold">
+                  <span className="text-dark-primary font-bold">
                     {gameProgress?.experience || gameData?.experience || 0}
                   </span>
                 </motion.div>
                 
                 <motion.div 
-                  className="flex items-center justify-between p-3 bg-white/5 rounded-xl"
-                  whileHover={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }}
+                  className="flex items-center justify-between p-3 bg-dark-surface/50 rounded-xl border border-dark-secondary/50"
+                  whileHover={{ backgroundColor: 'rgba(139, 92, 246, 0.1)' }}
                 >
                   <div className="flex items-center space-x-3">
-                    <FireIcon className="w-5 h-5 text-orange-400" />
-                    <span className="text-white/80">Streak</span>
+                    <FireIcon className="w-5 h-5 text-neon-orange" />
+                    <span className="text-dark-secondary">Streak</span>
                   </div>
-                  <span className="text-white font-bold">
+                  <span className="text-dark-primary font-bold">
                     {gameProgress?.currentStreak || gameData?.streakDays || 0} days
                   </span>
                 </motion.div>
@@ -491,10 +497,10 @@ const Dashboard = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.8 }}
-              className="bg-glass-white backdrop-blur-lg rounded-3xl p-6 border border-white/20 shadow-glass"
+              className="glass-dark-strong backdrop-blur-lg rounded-3xl p-6 border border-dark-secondary shadow-glass neon-glow-subtle"
             >
-              <h3 className="text-xl font-anime font-bold text-white mb-4 flex items-center">
-                <ChartBarIcon className="w-6 h-6 mr-2 text-anime-purple" />
+              <h3 className="text-xl font-anime font-bold text-dark-primary mb-4 flex items-center text-glow-purple">
+                <ChartBarIcon className="w-6 h-6 mr-2 text-neon-purple" />
                 Weekly Activity
               </h3>
               
@@ -510,13 +516,13 @@ const Dashboard = () => {
                         initial={{ height: 0 }}
                         animate={{ height: `${heightPercent}%` }}
                         transition={{ duration: 0.8, delay: 0.1 * index }}
-                        className="flex-1 bg-gradient-to-t from-anime-purple to-anime-pink rounded-t-lg opacity-80 hover:opacity-100 transition-opacity cursor-pointer"
+                        className="flex-1 bg-gradient-to-t from-neon-purple to-neon-pink rounded-t-lg opacity-80 hover:opacity-100 transition-opacity cursor-pointer neon-glow-purple"
                         title={`${day.lessons} lessons, ${day.time}min, ${day.xp || day.lessons * 25}XP`}
                       />
                     );
                   })}
                 </div>
-                <div className="flex justify-between mt-2 text-xs text-white/60">
+                <div className="flex justify-between mt-2 text-xs text-dark-secondary">
                   {weeklyProgress.map((day) => (
                     <span key={day.day}>{day.day}</span>
                   ))}
@@ -524,8 +530,8 @@ const Dashboard = () => {
               </div>
               
               <div className="mt-4 text-center">
-                <div className="text-white/60 text-sm">
-                  Total this week: <span className="text-white font-semibold">
+                <div className="text-dark-secondary text-sm">
+                  Total this week: <span className="text-dark-primary font-semibold">
                     {weeklyProgress.reduce((sum, day) => sum + day.lessons, 0)} lessons
                   </span>
                 </div>
@@ -537,10 +543,10 @@ const Dashboard = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 1 }}
-              className="bg-glass-white backdrop-blur-lg rounded-3xl p-6 border border-white/20 shadow-glass"
+              className="glass-dark-strong backdrop-blur-lg rounded-3xl p-6 border border-dark-secondary shadow-glass neon-glow-subtle"
             >
-              <h3 className="text-xl font-anime font-bold text-white mb-4 flex items-center">
-                <SparklesIcon className="w-6 h-6 mr-2 text-yellow-300" />
+              <h3 className="text-xl font-anime font-bold text-dark-primary mb-4 flex items-center text-glow-yellow">
+                <SparklesIcon className="w-6 h-6 mr-2 text-neon-yellow" />
                 Your AI Tutor
               </h3>
               
@@ -548,28 +554,28 @@ const Dashboard = () => {
                 <motion.div
                   animate={{ rotate: [0, 5, -5, 0] }}
                   transition={{ duration: 3, repeat: Infinity }}
-                  className="w-16 h-16 mx-auto mb-3 text-6xl flex items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-anime-purple to-anime-pink"
+                  className="w-16 h-16 mx-auto mb-3 text-6xl flex items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-neon-purple to-neon-pink neon-glow-purple"
                 >
                   🤖
                 </motion.div>
-                <h4 className="text-lg font-semibold text-white mb-2">
+                <h4 className="text-lg font-semibold text-dark-primary mb-2 text-glow">
                   Smart Tutor AI
                 </h4>
-                <p className="text-white/60 text-sm mb-4">
+                <p className="text-dark-secondary text-sm mb-4">
                   Ready to help you learn anything!
                 </p>
                 
-                <div className="bg-white/10 rounded-xl p-3">
-                  <div className="flex items-center justify-between text-sm text-white/80 mb-2">
+                <div className="bg-dark-surface/50 rounded-xl p-3 border border-dark-secondary/50">
+                  <div className="flex items-center justify-between text-sm text-dark-secondary mb-2">
                     <span>Learning Progress</span>
                     <span>📚 {Math.min(50 + (learningAnalytics?.lessonsCompleted || 0) * 10, 100)}%</span>
                   </div>
-                  <div className="w-full bg-white/20 rounded-full h-2">
+                  <div className="w-full bg-dark-surface rounded-full h-2">
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${Math.min(50 + (learningAnalytics?.lessonsCompleted || 0) * 10, 100)}%` }}
                       transition={{ duration: 1, delay: 1.2 }}
-                      className="bg-gradient-to-r from-blue-400 to-purple-400 h-full rounded-full"
+                      className="bg-gradient-to-r from-neon-cyan to-neon-purple h-full rounded-full neon-glow-cyan"
                     />
                   </div>
                 </div>
@@ -583,10 +589,10 @@ const Dashboard = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.8 }}
-          className="mt-8 bg-glass-white backdrop-blur-lg rounded-3xl p-6 border border-white/20 shadow-glass"
+          className="mt-8 glass-dark-strong backdrop-blur-lg rounded-3xl p-6 border border-dark-secondary shadow-glass neon-glow-subtle"
         >
-          <h2 className="text-2xl font-anime font-bold text-white mb-6 flex items-center">
-            <TrophyIcon className="w-7 h-7 mr-3 text-yellow-300" />
+          <h2 className="text-2xl font-anime font-bold text-dark-primary mb-6 flex items-center text-glow-yellow">
+            <TrophyIcon className="w-7 h-7 mr-3 text-neon-yellow" />
             Achievements & Badges
           </h2>
 
@@ -599,48 +605,48 @@ const Dashboard = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5, delay: 0.1 * index }}
                   whileHover={{ scale: 1.1, y: -5 }}
-                  className="bg-white/5 rounded-2xl p-4 text-center border border-white/10 hover:border-white/20 transition-all duration-300"
+                  className="bg-dark-surface/50 rounded-2xl p-4 text-center border border-dark-secondary/50 hover:border-neon-purple/50 transition-all duration-300 neon-glow-subtle"
                 >
                   <div className="text-3xl mb-2">{badge.icon || '🏆'}</div>
-                  <div className="text-white text-sm font-medium">{badge.name || 'Achievement'}</div>
-                  <div className="text-white/60 text-xs mt-1">{badge.description || 'Unlocked!'}</div>
+                  <div className="text-dark-primary text-sm font-medium text-glow">{badge.name || 'Achievement'}</div>
+                  <div className="text-dark-secondary text-xs mt-1">{badge.description || 'Unlocked!'}</div>
                 </motion.div>
               ))
             ) : (
               <div className="col-span-full text-center py-8">
                 <div className="text-4xl mb-4">🎯</div>
-                <div className="text-white/60 mb-2">Start your learning journey!</div>
-                <div className="text-white/40 text-sm">Generate lessons and complete quizzes to earn badges</div>
+                <div className="text-dark-secondary mb-2">Start your learning journey!</div>
+                <div className="text-dark-tertiary text-sm">Generate lessons and complete quizzes to earn badges</div>
               </div>
             )}
           </div>
 
           {/* Quick achievement progress */}
-          <div className="mt-6 pt-6 border-t border-white/10">
+          <div className="mt-6 pt-6 border-t border-dark-secondary">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
               <motion.div
                 initial={{ scale: 1.1 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="text-2xl font-bold text-white">{learningAnalytics?.lessonsCompleted || 0}</div>
-                <div className="text-white/60 text-sm">Lessons Completed</div>
+                <div className="text-2xl font-bold text-dark-primary text-glow-cyan">{learningAnalytics?.lessonsCompleted || 0}</div>
+                <div className="text-dark-secondary text-sm">Lessons Completed</div>
               </motion.div>
               <motion.div
                 initial={{ scale: 1.1 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="text-2xl font-bold text-white">{gameProgress?.currentStreak || 0}</div>
-                <div className="text-white/60 text-sm">Day Streak</div>
+                <div className="text-2xl font-bold text-dark-primary text-glow-orange">{gameProgress?.currentStreak || 0}</div>
+                <div className="text-dark-secondary text-sm">Day Streak</div>
               </motion.div>
               <motion.div
                 initial={{ scale: 1.1 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="text-2xl font-bold text-white">{gameProgress?.level || 1}</div>
-                <div className="text-white/60 text-sm">Current Level</div>
+                <div className="text-2xl font-bold text-dark-primary text-glow-purple">{gameProgress?.level || 1}</div>
+                <div className="text-dark-secondary text-sm">Current Level</div>
               </motion.div>
             </div>
           </div>
@@ -654,8 +660,8 @@ const Dashboard = () => {
         transition={{ duration: 0.8, delay: 0.4 }}
         className="mt-12"
       >
-        <h2 className="text-3xl font-anime font-bold text-white mb-8 flex items-center">
-          <ChartBarIcon className="w-8 h-8 mr-3 text-anime-cyan" />
+        <h2 className="text-3xl font-anime font-bold text-dark-primary mb-8 flex items-center text-glow-cyan">
+          <ChartBarIcon className="w-8 h-8 mr-3 text-neon-cyan" />
           Performance Analytics
         </h2>
 
@@ -663,10 +669,10 @@ const Dashboard = () => {
           {/* Weekly Progress Chart */}
           <motion.div
             whileHover={{ scale: 1.02 }}
-            className="bg-glass-white backdrop-blur-lg rounded-3xl p-6 border border-white/20 shadow-glass"
+            className="glass-dark-strong backdrop-blur-lg rounded-3xl p-6 border border-dark-secondary shadow-glass neon-glow-subtle"
           >
-            <h3 className="text-xl font-bold text-white mb-4 flex items-center">
-              <SparklesIcon className="w-6 h-6 mr-2 text-purple-400" />
+            <h3 className="text-xl font-bold text-dark-primary mb-4 flex items-center text-glow-purple">
+              <SparklesIcon className="w-6 h-6 mr-2 text-neon-purple" />
               Weekly Progress
             </h3>
             
@@ -682,20 +688,20 @@ const Dashboard = () => {
                       transition={{ duration: 0.6, delay: index * 0.1 }}
                       className="flex items-center space-x-4"
                     >
-                      <div className="w-12 text-white/80 text-sm font-medium">{day.day}</div>
-                      <div className="flex-1 bg-white/20 rounded-full h-6 relative overflow-hidden">
+                      <div className="w-12 text-dark-secondary text-sm font-medium">{day.day}</div>
+                      <div className="flex-1 bg-dark-surface rounded-full h-6 relative overflow-hidden border border-dark-secondary/50">
                         <motion.div
                           initial={{ width: 0 }}
                           animate={{ width: `${Math.min((day.lessons / 5) * 100, 100)}%` }}
                           transition={{ duration: 1.5, delay: index * 0.1, ease: "easeOut" }}
-                          className="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-end pr-2"
+                          className="h-full bg-gradient-to-r from-neon-purple to-neon-pink rounded-full flex items-center justify-end pr-2 neon-glow-purple"
                         >
                           <span className="text-white text-xs font-medium">
                             {day.lessons > 0 && `${day.lessons} lessons`}
                           </span>
                         </motion.div>
                       </div>
-                      <div className="text-white/60 text-sm min-w-[60px]">
+                      <div className="text-dark-secondary text-sm min-w-[60px]">
                         {day.xp || day.lessons * 25} XP
                       </div>
                     </motion.div>
@@ -703,29 +709,29 @@ const Dashboard = () => {
                 </div>
 
                 {/* Weekly Summary */}
-                <div className="mt-6 grid grid-cols-3 gap-4 pt-4 border-t border-white/20">
+                <div className="mt-6 grid grid-cols-3 gap-4 pt-4 border-t border-dark-secondary">
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-white">
+                    <div className="text-2xl font-bold text-dark-primary text-glow-cyan">
                       {weeklyProgress.reduce((sum, day) => sum + (day.lessons || 0), 0)}
                     </div>
-                    <div className="text-white/60 text-sm">Total Lessons</div>
+                    <div className="text-dark-secondary text-sm">Total Lessons</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-white">
+                    <div className="text-2xl font-bold text-dark-primary text-glow-purple">
                       {weeklyProgress.reduce((sum, day) => sum + (day.time || 0), 0)}m
                     </div>
-                    <div className="text-white/60 text-sm">Study Time</div>
+                    <div className="text-dark-secondary text-sm">Study Time</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-white">
+                    <div className="text-2xl font-bold text-dark-primary text-glow-orange">
                       {weeklyProgress.reduce((sum, day) => sum + (day.xp || day.lessons * 25 || 0), 0)}
                     </div>
-                    <div className="text-white/60 text-sm">Total XP</div>
+                    <div className="text-dark-secondary text-sm">Total XP</div>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="flex items-center justify-center py-12 text-white/60">
+              <div className="flex items-center justify-center py-12 text-dark-secondary">
                 <div className="text-center">
                   <ChartBarIcon className="w-12 h-12 mx-auto mb-4 opacity-50" />
                   <p>Loading progress data...</p>
@@ -737,10 +743,10 @@ const Dashboard = () => {
           {/* Subject Performance */}
           <motion.div
             whileHover={{ scale: 1.02 }}
-            className="bg-glass-white backdrop-blur-lg rounded-3xl p-6 border border-white/20 shadow-glass"
+            className="glass-dark-strong backdrop-blur-lg rounded-3xl p-6 border border-dark-secondary shadow-glass neon-glow-subtle"
           >
-            <h3 className="text-xl font-bold text-white mb-4 flex items-center">
-              <BookOpenIcon className="w-6 h-6 mr-2 text-green-400" />
+            <h3 className="text-xl font-bold text-dark-primary mb-4 flex items-center text-glow-green">
+              <BookOpenIcon className="w-6 h-6 mr-2 text-neon-green" />
               Subject Performance
             </h3>
 
@@ -752,37 +758,37 @@ const Dashboard = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.6, delay: index * 0.1 }}
-                    className="bg-white/5 rounded-2xl p-4 hover:bg-white/10 transition-all duration-300"
+                    className="bg-dark-surface/50 rounded-2xl p-4 hover:bg-dark-surface/70 transition-all duration-300 border border-dark-secondary/50"
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-white font-medium">{subject.name}</span>
+                      <span className="text-dark-primary font-medium text-glow">{subject.name}</span>
                       <span className={`text-sm font-bold ${
-                        subject.performance >= 90 ? 'text-green-400' :
-                        subject.performance >= 80 ? 'text-blue-400' :
-                        subject.performance >= 70 ? 'text-yellow-400' :
-                        'text-orange-400'
+                        subject.performance >= 90 ? 'text-neon-green' :
+                        subject.performance >= 80 ? 'text-neon-cyan' :
+                        subject.performance >= 70 ? 'text-neon-yellow' :
+                        'text-neon-orange'
                       }`}>
                         {subject.performance}%
                       </span>
                     </div>
                     
                     <div className="mb-3">
-                      <div className="w-full bg-white/20 rounded-full h-2">
+                      <div className="w-full bg-dark-surface rounded-full h-2 border border-dark-secondary/30">
                         <motion.div
                           initial={{ width: 0 }}
                           animate={{ width: `${subject.performance}%` }}
                           transition={{ duration: 1.5, delay: index * 0.2 }}
                           className={`h-full rounded-full ${
-                            subject.performance >= 90 ? 'bg-gradient-to-r from-green-400 to-emerald-500' :
-                            subject.performance >= 80 ? 'bg-gradient-to-r from-blue-400 to-cyan-500' :
-                            subject.performance >= 70 ? 'bg-gradient-to-r from-yellow-400 to-orange-400' :
-                            'bg-gradient-to-r from-orange-400 to-red-400'
+                            subject.performance >= 90 ? 'bg-gradient-to-r from-neon-green to-emerald-500 neon-glow-green' :
+                            subject.performance >= 80 ? 'bg-gradient-to-r from-neon-cyan to-cyan-500 neon-glow-cyan' :
+                            subject.performance >= 70 ? 'bg-gradient-to-r from-neon-yellow to-orange-400 neon-glow-yellow' :
+                            'bg-gradient-to-r from-neon-orange to-red-400 neon-glow-orange'
                           }`}
                         />
                       </div>
                     </div>
                     
-                    <div className="flex justify-between text-xs text-white/60">
+                    <div className="flex justify-between text-xs text-dark-secondary">
                       <span>{subject.lessons} lessons</span>
                       <span>{Math.floor(subject.timeSpent / 60)}h {subject.timeSpent % 60}m</span>
                     </div>
@@ -790,7 +796,7 @@ const Dashboard = () => {
                 ))}
               </div>
             ) : (
-              <div className="flex items-center justify-center py-12 text-white/60">
+              <div className="flex items-center justify-center py-12 text-dark-secondary">
                 <div className="text-center">
                   <BookOpenIcon className="w-12 h-12 mx-auto mb-4 opacity-50" />
                   <p>Loading subject data...</p>

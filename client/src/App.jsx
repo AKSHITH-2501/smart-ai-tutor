@@ -20,8 +20,14 @@ import ProtectedRoute from './components/auth/ProtectedRoute';
 import PublicRoute from './components/auth/PublicRoute';
 import Demo from './components/demo/Demo';
 
+// Import new enhanced components
+import EnhancedDashboardWrapper from './components/dashboard/EnhancedDashboardWrapper';
+import AnalyticsWrapper from './components/analytics/AnalyticsWrapper';
+import StudyTrackerWrapper from './components/study/StudyTrackerWrapper';
+import NotificationsWrapper from './components/notifications/NotificationsWrapper';
+
 // Import contexts
-import { ThemeProvider } from './contexts/ThemeContext';
+import { ThemeProvider } from './contexts/ThemeContext_new';
 import { AuthProvider } from './contexts/AuthContext';
 import { GameProvider } from './contexts/GameContext';
 import { PersonalDataProvider } from './contexts/PersonalDataContext';
@@ -51,40 +57,21 @@ function App() {
     return <LoadingScreen />;
   }
 
-  const appStyles = {
-    minHeight: '100vh',
-    background: '#000000',
-    position: 'relative',
-    overflow: 'hidden'
-  };
-
-  const overlayStyles = {
-    position: 'absolute',
-    inset: 0,
-    background: 'rgba(255, 255, 255, 0.05)',
-    backdropFilter: 'blur(2px)'
-  };
-
-  const contentStyles = {
-    position: 'relative',
-    zIndex: 10
-  };
-
   return (
     <ThemeProvider>
       <AuthProvider>
         <PersonalDataProvider>
           <GameProvider>
             <Router>
-              <div style={appStyles}>
+              <div className="min-h-screen bg-dark-primary particle-bg">
                 {/* Particle Background */}
                 <ParticleBackground />
                 
                 {/* Glass Overlay */}
-                <div style={overlayStyles}></div>
+                <div className="absolute inset-0 glass-dark pointer-events-none"></div>
                 
                 {/* Main Content */}
-                <div style={contentStyles}>
+                <div className="relative z-10">
                   <Navbar />
                   
                   <AnimatePresence mode="wait">
@@ -158,6 +145,66 @@ function App() {
                               transition={{ duration: 0.4 }}
                             >
                               <Dashboard />
+                            </motion.div>
+                          </ProtectedRoute>
+                        } 
+                      />
+                      <Route 
+                        path="/dashboard/enhanced" 
+                        element={
+                          <ProtectedRoute>
+                            <motion.div
+                              initial={{ opacity: 0, scale: 0.95 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              exit={{ opacity: 0, scale: 0.95 }}
+                              transition={{ duration: 0.4 }}
+                            >
+                              <EnhancedDashboardWrapper />
+                            </motion.div>
+                          </ProtectedRoute>
+                        } 
+                      />
+                      <Route 
+                        path="/dashboard/analytics" 
+                        element={
+                          <ProtectedRoute>
+                            <motion.div
+                              initial={{ opacity: 0, y: 20 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: -20 }}
+                              transition={{ duration: 0.5 }}
+                            >
+                              <AnalyticsWrapper />
+                            </motion.div>
+                          </ProtectedRoute>
+                        } 
+                      />
+                      <Route 
+                        path="/dashboard/study" 
+                        element={
+                          <ProtectedRoute>
+                            <motion.div
+                              initial={{ opacity: 0, y: 20 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: -20 }}
+                              transition={{ duration: 0.5 }}
+                            >
+                              <StudyTrackerWrapper />
+                            </motion.div>
+                          </ProtectedRoute>
+                        } 
+                      />
+                      <Route 
+                        path="/dashboard/notifications" 
+                        element={
+                          <ProtectedRoute>
+                            <motion.div
+                              initial={{ opacity: 0, y: 20 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: -20 }}
+                              transition={{ duration: 0.5 }}
+                            >
+                              <NotificationsWrapper />
                             </motion.div>
                           </ProtectedRoute>
                         } 

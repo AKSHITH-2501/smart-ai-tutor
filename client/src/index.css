@@ -1,66 +1,339 @@
 @import "tailwindcss";
 
-/* Global body styles */
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #000000 !important;
-  color: #ffffff;
+/* 🌙 DARK THEME SUPREME - BLACK BACKGROUND EDITION 🌙 */
+
+/* Global Reset with Black Background */
+* {
+  box-sizing: border-box;
 }
 
 html {
   background-color: #000000 !important;
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-/* Custom CSS Variables for Glassmorphism and Themes */
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #000000 0%, #0a0a0a 50%, #111111 100%) !important;
+  background-attachment: fixed;
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Dark Theme CSS Variables */
 :root {
-  /* Glassmorphism Variables */
-  --glass-bg: rgba(255, 255, 255, 0.1);
-  --glass-border: rgba(255, 255, 255, 0.2);
-  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-  --glass-backdrop: blur(8px);
+  /* Base Dark Colors */
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #111111;
+  --bg-quaternary: #1a1a1a;
   
-  /* Anime Theme Colors */
-  --anime-primary: #ff6b9d;
-  --anime-secondary: #a8e6cf;
-  --anime-accent: #ffd93d;
-  --anime-neutral: #6c5ce7;
-  
-  /* Neon Theme Colors */
-  --neon-cyan: #00ffff;
-  --neon-pink: #ff00ff;
-  --neon-green: #00ff00;
-  --neon-purple: #8a2be2;
-  
-  /* Glass Card Styles */
-  --card-glass: rgba(255, 255, 255, 0.05);
-  --card-border: rgba(255, 255, 255, 0.1);
-  --card-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
-}
-
-/* Dark theme overrides */
-[data-theme="dark"] {
-  --glass-bg: rgba(0, 0, 0, 0.2);
+  /* Glass Effects for Dark Theme */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-bg-strong: rgba(255, 255, 255, 0.08);
   --glass-border: rgba(255, 255, 255, 0.1);
-  --card-glass: rgba(0, 0, 0, 0.3);
+  --glass-border-strong: rgba(255, 255, 255, 0.15);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+  --glass-shadow-strong: 0 12px 40px rgba(0, 0, 0, 0.9);
+  
+  /* Neon Accent Colors */
+  --neon-cyan: #00ffff;
+  --neon-purple: #8b5cf6;
+  --neon-pink: #ec4899;
+  --neon-green: #10b981;
+  --neon-yellow: #f59e0b;
+  --neon-blue: #3b82f6;
+  
+  /* Text Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --text-accent: #00ffff;
+  
+  /* Interactive Elements */
+  --hover-bg: rgba(255, 255, 255, 0.1);
+  --active-bg: rgba(255, 255, 255, 0.15);
+  --border-color: rgba(255, 255, 255, 0.2);
 }
 
-/* Glassmorphism utility classes */
-.glass {
+/* Dark mode class application */
+.dark {
+  color-scheme: dark;
+}
+
+/* Enhanced Glassmorphism Classes */
+.glass-dark {
   background: var(--glass-bg);
-  backdrop-filter: var(--glass-backdrop);
-  -webkit-backdrop-filter: var(--glass-backdrop);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
 }
 
-.glass-card {
-  background: var(--card-glass);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid var(--card-border);
-  box-shadow: var(--card-shadow);
-  border-radius: 1rem;
+.glass-dark-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-shadow-strong);
+}
+
+/* Neon Glow Effects */
+.neon-glow-cyan {
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5), 0 0 40px rgba(0, 255, 255, 0.3);
+}
+
+.neon-glow-purple {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.5), 0 0 40px rgba(139, 92, 246, 0.3);
+}
+
+.neon-glow-pink {
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.5), 0 0 40px rgba(236, 72, 153, 0.3);
+}
+
+/* Animated Background Particles */
+.particle-bg::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Scrollbar Styling for Dark Theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, var(--neon-cyan), var(--neon-purple));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, var(--neon-purple), var(--neon-pink));
+}
+
+/* Selection Styling */
+::selection {
+  background: rgba(0, 255, 255, 0.3);
+  color: white;
+}
+
+::-moz-selection {
+  background: rgba(0, 255, 255, 0.3);
+  color: white;
+}
+
+/* Enhanced Button Styles */
+.btn-dark-primary {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+  color: black;
+  font-weight: 600;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.btn-dark-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 255, 255, 0.4);
+}
+
+.btn-dark-secondary {
+  background: var(--glass-bg);
+  color: white;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  transition: all 0.3s ease;
+}
+
+.btn-dark-secondary:hover {
+  background: var(--hover-bg);
+  border-color: var(--neon-cyan);
+}
+
+/* Card Enhancements */
+.card-dark {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.card-dark:hover {
+  background: var(--glass-bg-strong);
+  border-color: var(--glass-border-strong);
+  transform: translateY(-4px);
+  box-shadow: var(--glass-shadow-strong);
+}
+
+/* Input Field Styling */
+.input-dark {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  backdrop-filter: blur(16px);
+}
+
+.input-dark:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 0 3px rgba(0, 255, 255, 0.1);
+  outline: none;
+}
+
+.input-dark::placeholder {
+  color: var(--text-muted);
+}
+
+/* Navigation Enhancements */
+.nav-dark {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* Sidebar Styling */
+.sidebar-dark {
+  background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  border-right: 1px solid var(--glass-border);
+}
+
+/* Modal Overlay */
+.modal-overlay-dark {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+}
+
+/* Loading Animations */
+@keyframes pulse-neon {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+  }
+}
+
+.pulse-neon {
+  animation: pulse-neon 2s infinite;
+}
+
+/* Text Glow Effects */
+.text-glow-cyan {
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+}
+
+.text-glow-purple {
+  text-shadow: 0 0 10px rgba(139, 92, 246, 0.6);
+}
+
+.text-glow-pink {
+  text-shadow: 0 0 10px rgba(236, 72, 153, 0.6);
+}
+
+/* Progress Bar Styling */
+.progress-dark {
+  background: var(--bg-tertiary);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar-dark {
+  background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+  transition: width 0.5s ease;
+}
+
+/* Notification Styling */
+.notification-dark {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-left: 4px solid var(--neon-cyan);
+}
+
+/* Table Styling */
+.table-dark {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+}
+
+.table-dark th {
+  background: var(--glass-bg-strong);
+  border-bottom: 1px solid var(--glass-border);
+  color: var(--text-primary);
+}
+
+.table-dark td {
+  border-bottom: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+}
+
+.table-dark tr:hover {
+  background: var(--hover-bg);
+}
+
+/* Chart Container */
+.chart-dark {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+/* Utility Classes */
+.bg-dark-primary { background-color: var(--bg-primary); }
+.bg-dark-secondary { background-color: var(--bg-secondary); }
+.bg-dark-tertiary { background-color: var(--bg-tertiary); }
+.bg-dark-quaternary { background-color: var(--bg-quaternary); }
+
+.text-dark-primary { color: var(--text-primary); }
+.text-dark-secondary { color: var(--text-secondary); }
+.text-dark-muted { color: var(--text-muted); }
+.text-dark-accent { color: var(--text-accent); }
+
+.border-dark { border-color: var(--border-color); }
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .glass-dark, .glass-dark-strong {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* Animation for theme transitions */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Focus indicators for accessibility */
+.focus-dark:focus {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
 }
 
 /* Anime-style animations */

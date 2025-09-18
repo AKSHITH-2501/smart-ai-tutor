@@ -1,14 +1,17 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../../contexts/AuthContext';
 import { useGame } from '../../contexts/GameContext';
+import { useTheme } from '../../contexts/ThemeContext_new';
+import { MoonIcon, SunIcon } from '@heroicons/react/24/outline';
 
 const Navbar = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, isAuthenticated, logout } = useAuth();
+  const { isAuthenticated, logout } = useAuth();
   const { gameData } = useGame();
+  const { isDark, toggleTheme } = useTheme();
 
   const navItems = [
     { path: '/', label: 'Home', icon: '🏠', hideWhenAuthenticated: true },
@@ -28,17 +31,18 @@ const Navbar = () => {
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed top-0 left-0 right-0 z-50 bg-white/10 backdrop-blur-xl border-b border-white/20"
+      className="fixed top-0 left-0 right-0 z-50 nav-dark border-b border-dark"
     >
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-16">
+          
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-3 text-white text-xl font-bold hover:text-purple-300 transition-colors">
+          <Link to="/" className="flex items-center space-x-3 text-dark-primary text-xl font-bold hover:text-dark-accent transition-colors">
             <span className="text-2xl">🎓</span>
-            <span>Smart Tutor AI</span>
+            <span className="text-glow-cyan">Smart Tutor AI</span>
           </Link>
 
-          {/* Navigation Links */}
+          {/* Navigation Links (Desktop) */}
           <div className="hidden md:flex items-center space-x-6">
             {navItems
               .filter(item => 
@@ -61,43 +65,58 @@ const Navbar = () => {
               ))}
 
             {/* Auth Section */}
-            {isAuthenticated ? (
-              <div className="flex items-center space-x-4">
-                {/* User Level & Coins */}
-                <div className="flex items-center space-x-4 text-white/80 text-sm">
-                  <div className="flex items-center space-x-1">
-                    <span>⭐</span>
-                    <span>Lv.{gameData?.level || 1}</span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <span>🪙</span>
-                    <span>{gameData?.coins || 0}</span>
-                  </div>
-                </div>
+            <div className="flex items-center space-x-3">
+              {/* Theme Toggle */}
+              <button
+                onClick={toggleTheme}
+                className="btn-dark-secondary p-2 rounded-lg hover:neon-glow-cyan transition-all duration-300"
+                title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              >
+                {isDark ? (
+                  <SunIcon className="w-5 h-5 text-dark-accent" />
+                ) : (
+                  <MoonIcon className="w-5 h-5 text-dark-accent" />
+                )}
+              </button>
 
-                <button
-                  onClick={handleLogout}
-                  className="bg-white/10 border border-white/20 text-white px-4 py-2 rounded-lg text-sm hover:bg-white/20 transition-all duration-200"
-                >
-                  Logout
-                </button>
-              </div>
-            ) : (
-              <div className="flex items-center space-x-2">
-                <Link 
-                  to="/login" 
-                  className="flex items-center space-x-2 px-3 py-2 rounded-lg text-sm font-medium text-white/80 hover:bg-white/10 hover:text-white transition-all duration-200"
-                >
-                  Login
-                </Link>
-                <Link 
-                  to="/register" 
-                  className="inline-flex items-center space-x-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:from-purple-600 hover:to-pink-600 transition-all duration-200"
-                >
-                  Sign Up
-                </Link>
-              </div>
-            )}
+              {isAuthenticated ? (
+                <div className="flex items-center space-x-4">
+                  {/* User Level & Coins */}
+                  <div className="flex items-center space-x-4 text-dark-secondary text-sm">
+                    <div className="flex items-center space-x-1">
+                      <span>⭐</span>
+                      <span className="text-glow-cyan">Lv.{gameData?.level || 1}</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <span>🪙</span>
+                      <span className="text-glow-purple">{gameData?.coins || 0}</span>
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={handleLogout}
+                    className="btn-dark-secondary px-4 py-2 rounded-lg text-sm hover:neon-glow-purple transition-all duration-300"
+                  >
+                    Logout
+                  </button>
+                </div>
+              ) : (
+                <div className="flex items-center space-x-2">
+                  <Link 
+                    to="/login" 
+                    className="btn-dark-secondary px-3 py-2 rounded-lg text-sm font-medium hover:neon-glow-cyan transition-all duration-300"
+                  >
+                    Login
+                  </Link>
+                  <Link 
+                    to="/register" 
+                    className="btn-dark-primary px-4 py-2 rounded-lg text-sm font-semibold hover:neon-glow-purple transition-all duration-300"
+                  >
+                    Sign Up
+                  </Link>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Mobile Menu Button */}
@@ -108,6 +127,7 @@ const Navbar = () => {
               </svg>
             </button>
           </div>
+
         </div>
       </div>
     </motion.nav>
