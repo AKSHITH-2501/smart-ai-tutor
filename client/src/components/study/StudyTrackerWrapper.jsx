@@ -10,7 +10,7 @@ const StudyTrackerWrapper = () => {
   if (!isAuthenticated) return <div>Please log in</div>;
 
   return (
-    <div className="min-h-screen bg-dark-primary py-8">
+    <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <StudySessionTracker userId={user._id || user.id} />
       </div>
